@@ -1,0 +1,31 @@
+CREATE OR REPLACE PACKAGE e_package AS
+PROCEDURE addemployee(e_id emp.empid%type,
+e_name emp.empname%type,
+e_dob emp.dob%type,
+e_dept emp.dept%type,
+e_sal emp.salary%type);
+END e_package;
+
+2. Package Body
+
+CREATE OR REPLACE PACKAGE BODY e_package AS
+PROCEDURE addemployee(e_id emp.empid%type,
+e_name emp.empname%type,
+e_dob emp.dob%type,
+e_dept emp.dept%type,
+e_sal emp.salary%type)
+IS
+BEGIN
+INSERT INTO emp (empid,empname,dob,dept,salary)
+VALUES(e_id, e_name, e_dob, e_dept, e_sal);
+END addemployee;
+END e_package;
+
+3. Accessing/Using Package in PL/SQL Program
+
+DECLARE
+BEGIN
+e_package.addemployee(7, 'Rajnish', '25-Jun-2000', 'Hr', 25000);
+e_package.addemployee(8, 'Subham', '3-Feb-1999', 'Accounts', 22500);
+Dbms_output.put_line(‘RECORD ADDED SUCCUSSFULLY’);
+END;

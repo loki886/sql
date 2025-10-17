@@ -1,0 +1,21 @@
+Create or replace procedure summul(x in number, y in number, s out number, p out number) is
+k number;
+l number;
+begin
+k:=x+y;
+l:=x*y;
+s:=k;
+p:=l;
+end;
+ 
+declare
+a number;
+b number;
+c number;
+d number;
+begin
+a:=:a; b:=:b;
+summul(a,b,c,d);
+dbms_output.put_line(c);
+dbms_output.put_line(d);
+end;

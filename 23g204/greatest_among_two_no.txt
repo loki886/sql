@@ -1,0 +1,21 @@
+CREATE OR REPLACE FUNCTION findMax(x IN number, y IN number) RETURN number
+IS
+Z number;
+BEGIN
+IF x > y THEN
+Z:= x;
+ELSE
+Z:= y;
+END IF;
+RETURN Z;
+END;
+ACCESSING FUNCTION:
+DECLARE
+a number;
+b number;
+c number;
+BEGIN
+a:=:a;
+b:=:b;
+c:=findMax(a,b);
+dbms_output.put_line(' Maximum of '||a||' and '||b||' is '|| c);

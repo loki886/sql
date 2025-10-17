@@ -1,0 +1,63 @@
+Create table marksheet:
+SQL>Create table marksheet(Rollno varchar2(10) Primary key, sname varchar2(15), sem
+char(10),M1 number(3),M2 number(3),M3 number(3),M4 number(3),M5 number(3),TOT
+number(5),AVG number(10,2),RESULT varchar2(6));
+FORM CODING: (Marksheet)
+Private Sub CmdAdd_Click()
+Adodc1.Recordset.AddNew
+rno.SetFocus
+End Sub
+Private Sub CmdDel_Click()
+Dim confirm
+confirm = MsgBox("Are You Sure Want to Delete", vbYesNo)
+If confirm = vbYes Then
+Adodc1.Recordset.Delete
+MsgBox "Record Deleted"
+Call CmdClear_Click
+ElseIf confirm = vbNo Then
+MsgBox "No record deleted"
+End If
+End Sub
+Private Sub CmdExit_Click()
+End
+End Sub
+Private Sub CmdMod_Click()
+Adodc1.Recordset.Update
+MsgBox "Record Updated Successfully"
+End Sub
+Private Sub CmdSave_Click()
+Adodc1.Recordset.Update
+MsgBox "Record Added Successfully"
+End Sub
+Private Sub CmdClear_Click()
+rno.Text = ""
+sname.Text = ""
+sem.Text = ""
+M1.Text = ""
+M2.Text = ""
+M3.Text = ""
+M4.Text = ""
+M5.Text = ""
+tot.Text = ""
+avg.Text = ""
+result.Text = ""
+End Sub
+Private Sub M5_LostFocus()
+tot.Text = Val(M1.Text) + Val(M2.Text) + Val(M3.Text) + Val(M4.Text) + Val(M5.Text)
+avg.Text = Val(tot.Text) / 5
+If Val(avg.Text) >= 80 Then
+Gr = "S"
+ElseIf Val(avg.Text) >= 60 And Val(avg.Text) < 80 Then
+Gr = "A"
+ElseIf Val(avg.Text) >= 50 And Val(avg.Text) < 60 Then
+Gr = "B"
+Else
+Gr = "C"
+End If
+If Val(M1.Text) >= 40 And Val(M2.Text) >= 40 And Val(M3.Text) >= 40 And Val(M4.Text)
+>= 40 And Val(M5.Text) >= 40 Then
+result.Text = "PASS"
+Else
+result.Text = "FAIL"
+End If
+End Sub
